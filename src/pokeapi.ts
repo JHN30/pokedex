@@ -18,6 +18,11 @@ export class PokeAPI {
     return this.#fetch<Location>(url);
   }
 
+  async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${pokemonName}`;
+    return this.#fetch<Pokemon>(url);
+  }
+
   async #fetch<T>(url: string): Promise<T> {
     const cached = this.#cache.get<T>(url);
 
@@ -62,4 +67,10 @@ export type NamedAPIResource = {
 export type PokemonEncounter = {
   pokemon: NamedAPIResource;
   version_details: unknown[];
+};
+
+export type Pokemon = {
+  id: number;
+  name: string;
+  base_experience: number;
 };
