@@ -1,27 +1,39 @@
+import { Cache } from "./pokecache.js";
+
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
+  #cache: Cache;
+
+  constructor(cacheInterval = 60 * 60 * 1000) {
+    this.#cache = new Cache(cacheInterval);
+  }
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
-    const url = pageURL ?? `${PokeAPI.baseURL}/location-area`;
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error(`failed to fetch locations: ${response.status}`);
-    }
-
-    return response.json() as Promise<ShallowLocations>;
+    const url = pageURL ?? `${PokeAPI.baseURL}/location-area?offset=0&limit=20`;
+    return this.#fetch<ShallowLocations>(url);
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
-    const response = await fetch(
-      `${PokeAPI.baseURL}/location-area/${locationName}`,
-    );
+    const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    return this.#fetch<Location>(url);
+  }
 
-    if (!response.ok) {
-      throw new Error(`failed to fetch location: ${response.status}`);
+  async #fetch<T>(url: string): Promise<T> {
+    const cached = this.#cache.get<T>(url);
+
+    if (cached !== undefined) {
+      return cached;
     }
 
-    return response.json() as Promise<Location>;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`failed to fetch ${url}: ${response.status}`);
+    }
+
+    const data = (await response.json()) as T;
+    this.#cache.add(url, data);
+    return data;
   }
 }
 
