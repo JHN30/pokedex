@@ -21,7 +21,8 @@ export async function startREPL(state: State): Promise<void> {
       return;
     }
 
-    const command = commands[words[0]];
+    const [commandName, ...args] = words;
+    const command = commands[commandName];
 
     if (!command) {
       console.log("Unknown command");
@@ -30,7 +31,7 @@ export async function startREPL(state: State): Promise<void> {
     }
 
     try {
-      await command.callback(state);
+      await command.callback(state, ...args);
     } catch (error) {
       console.error(error);
     }

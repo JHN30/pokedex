@@ -51,10 +51,15 @@ export type Location = {
   encounter_method_rates: unknown[];
   location: NamedAPIResource;
   names: unknown[];
-  pokemon_encounters: unknown[];
+  pokemon_encounters: PokemonEncounter[];
 };
 
 export type NamedAPIResource = {
   name: string;
   url: string;
+};
+
+export type PokemonEncounter = {
+  pokemon: NamedAPIResource;
+  version_details: unknown[];
 };
