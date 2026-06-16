@@ -25,4 +25,5 @@ export async function commandCatch(
 
   state.pokedex[pokemon.name] = pokemon;
   console.log(`${pokemon.name} was caught!`);
+  console.log("You may now inspect it with the inspect command.");
 }
