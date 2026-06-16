@@ -73,4 +73,19 @@ export type Pokemon = {
   id: number;
   name: string;
   base_experience: number;
+  height: number;
+  weight: number;
+  stats: PokemonStat[];
+  types: PokemonType[];
+};
+
+export type PokemonStat = {
+  base_stat: number;
+  effort: number;
+  stat: NamedAPIResource;
+};
+
+export type PokemonType = {
+  slot: number;
+  type: NamedAPIResource;
 };
