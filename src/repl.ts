@@ -8,12 +8,12 @@ export function cleanInput(input: string): string[] {
     .filter(Boolean);
 }
 
-export function startREPL(state: State) {
+export async function startREPL(state: State): Promise<void> {
   const { rl, commands } = state;
 
   rl.prompt();
 
-  rl.on("line", (input) => {
+  rl.on("line", async (input) => {
     const words = cleanInput(input);
 
     if (words.length === 0) {
@@ -30,7 +30,7 @@ export function startREPL(state: State) {
     }
 
     try {
-      command.callback(state);
+      await command.callback(state);
     } catch (error) {
       console.error(error);
     }
