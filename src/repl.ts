@@ -1,5 +1,4 @@
-import { createInterface } from "node:readline";
-import { getCommands } from "./command.js";
+import type { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
   return input
@@ -9,13 +8,8 @@ export function cleanInput(input: string): string[] {
     .filter(Boolean);
 }
 
-export function startREPL() {
-  const commands = getCommands();
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: "Pokedex > ",
-  });
+export function startREPL(state: State) {
+  const { rl, commands } = state;
 
   rl.prompt();
 
@@ -36,7 +30,7 @@ export function startREPL() {
     }
 
     try {
-      command.callback(commands);
+      command.callback(state);
     } catch (error) {
       console.error(error);
     }
