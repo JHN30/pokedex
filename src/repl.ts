@@ -1,4 +1,5 @@
 import { createInterface } from "node:readline";
+import { getCommands } from "./command.js";
 
 export function cleanInput(input: string): string[] {
   return input
@@ -9,6 +10,7 @@ export function cleanInput(input: string): string[] {
 }
 
 export function startREPL() {
+  const commands = getCommands();
   const rl = createInterface({
     input: process.stdin,
     output: process.stdout,
@@ -25,7 +27,20 @@ export function startREPL() {
       return;
     }
 
-    console.log(`Your command was: ${words[0]}`);
+    const command = commands[words[0]];
+
+    if (!command) {
+      console.log("Unknown command");
+      rl.prompt();
+      return;
+    }
+
+    try {
+      command.callback(commands);
+    } catch (error) {
+      console.error(error);
+    }
+
     rl.prompt();
   });
 }
